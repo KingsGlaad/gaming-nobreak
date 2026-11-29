@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { signIn, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -33,9 +33,11 @@ export function LoginForm() {
   const [isLoading, setIsLoading] = useState(false);
   const { data: session } = useSession();
 
-  if (session) {
-    router.replace("/dashboard");
-  }
+  useEffect(() => {
+    if (session) {
+      router.replace("/dashboard");
+    }
+  }, [session, router]);
 
   const {
     register,

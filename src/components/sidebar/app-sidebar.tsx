@@ -20,6 +20,7 @@ import {
   UsersIcon,
   CommandIcon,
   Trophy,
+  Target,
 } from "lucide-react";
 import { NavMain } from "./nav-main";
 
@@ -69,6 +70,11 @@ const data = {
       title: "Regras de Pontuação",
       url: "/dashboard/regras",
       icon: <FolderIcon />,
+    },
+    {
+      title: "Desafios",
+      url: "/dashboard/desafios",
+      icon: <Target />,
     },
     {
       title: "Conquistas",
